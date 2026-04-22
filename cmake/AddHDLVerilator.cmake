@@ -13,8 +13,13 @@ if (NOT VERILATOR_ENV_SETUP)
   # Make common verilator shared lib
   add_library(verilated SHARED
     ${VERILATOR_INCLUDES}/verilated.cpp
+    ${VERILATOR_INCLUDES}/verilated_threads.cpp
     ${VERILATOR_INCLUDES}/verilated_vcd_c.cpp
   )
+  
+  set(THREADS_PREFER_PTHREAD_FLAG ON)
+  find_package(Threads REQUIRED)
+  target_link_libraries(verilated PRIVATE Threads::Threads)
 
   target_include_directories(verilated SYSTEM PUBLIC
     ${VERILATOR_INCLUDES}

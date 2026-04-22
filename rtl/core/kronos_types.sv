@@ -141,5 +141,10 @@ parameter logic [11:0] MINSTRETH    = 12'hB82;
 parameter logic [1:0] PRIVILEGE_MACHINE = 2'b11;
 // mtvec modes
 parameter logic [1:0] DIRECT_MODE   = 2'b00;
+
+// dummy localparam for unused parameters
+`ifdef verilator
+localparam _unused_ok = &{SUB, EQ, LT, GT, CSR_RW};
+`endif
  
 endpackage

@@ -1,3 +1,13 @@
+# Verilator5 Branch
+
+The purpose of this branch is to fix build errors using Verilator 5.0xx.
+The original Kronos code cannot be "verilated" and built using the newer version of Verilator, because of the following reasons:
+- the Verilator linter getting more strict
+- symbols of multi-thread library being required (regardless of the use of `--threads`)
+- variables for internal signals being moved to the `rootp` instance
+
+In this branch, we resolve this issue by modifying core SystemVerilog files, a CMake file, and a C++ testbench file, respectively.
+
 # Kronos RISC-V
 
 Kronos is a 3-stage in-order RISC-V `RV32I_Zicsr_Zifencei` core geared towards FPGA implementations.

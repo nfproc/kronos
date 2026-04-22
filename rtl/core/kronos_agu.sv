@@ -51,17 +51,17 @@ assign byte_addr = addr[1:0];
 // Misaligned Detect
 
 generate
-  if (CATCH_MISALIGNED_JMP) begin
+  if (CATCH_MISALIGNED_JMP) begin : gen_catch_misaligned_jmp_1
     assign misaligned_jmp = (OP == INSTR_JAL || OP == INSTR_JALR || OP == INSTR_BR)
                         && byte_addr != 2'b00;
   end
-  else begin
+  else begin : gen_catch_misaligned_jmp_2
     assign misaligned_jmp = 1'b0;
   end
 endgenerate
 
 generate
-  if (CATCH_MISALIGNED_LDST) begin
+  if (CATCH_MISALIGNED_LDST) begin : gen_catch_misaligned_ldst_1
     always_comb begin
       if (OP == INSTR_LOAD || OP == INSTR_STORE) begin
         // Memory access is misaligned if the access size
@@ -73,7 +73,7 @@ generate
       else misaligned_ldst = 1'b0;
     end
   end
-  else begin
+  else begin : gen_catch_misaligned_ldst_2
     assign misaligned_ldst = 1'b0;
   end
 endgenerate

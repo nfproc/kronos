@@ -51,19 +51,19 @@ always_ff @(posedge clk or negedge rstz) begin
 end
 
 generate
-  if (EN_COUNTERS) begin
-    if (EN_COUNTERS64B) begin
+  if (EN_COUNTERS) begin : gen_en_counters_1
+    if (EN_COUNTERS64B) begin : gen_en_counters64b_1
       // the output 64b count is valid when the upper word update has settled
       assign count = {count_high, count_low};
       assign count_vld = ~incr_high;
     end
-    else begin
+    else begin : gen_en_counters_64b_2
       // the upper word will be optimized out
       assign count = {32'b0, count_low};
       assign count_vld = 1'b1;
     end
   end
-  else begin
+  else begin : gen_en_counters_2
     assign count = '0;
     assign count_vld = 1'b1;
   end
